@@ -1,0 +1,561 @@
+:root {
+    --bg: #fff0f5;
+    --card: #ffe4ed;
+    --text: #593347;
+    --muted: #a87990;
+    --pink: #e879a8;
+    --light: #d99ab9;
+    --nav: rgba(255, 240, 245, .90);
+}
+
+body.dark {
+    --bg: #2b1020;
+    --card: #42182f;
+    --text: #ffe4ef;
+    --muted: #d49ab5;
+    --pink: #ff78be;
+    --light: #e6a1cb;
+    --nav: rgba(43, 16, 32, .90);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    font-family: "Poppins", sans-serif;
+    font-size: 18px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background .3s, color .3s;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 48 C35 35 27 15 42 10 C55 5 57 28 50 48 C57 28 78 8 87 22 C97 37 72 46 50 48 C72 46 96 58 86 73 C76 88 57 67 50 48 C57 67 55 94 40 89 C25 84 36 60 50 48 C36 60 10 66 8 50 C6 34 34 36 50 48Z' fill='none' stroke='%23df83a7' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    background-repeat: repeat;
+    background-size: 190px 190px;
+    background-position: center;
+    opacity: .22;
+}
+
+
+body.dark::before {
+    opacity: .16;
+}
+
+
+section {
+    padding: 100px 8%;
+    scroll-margin-top: 75px;
+    background: transparent;
+}
+
+h2 {
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 35px;
+    color: var(--pink);
+}
+
+
+.contact form {
+    max-width: 760px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+}
+
+.contact form label {
+    display: block;
+    color: var(--pink);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.contact form input,
+.contact form textarea {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--light);
+    border-radius: 15px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: .3s;
+}
+
+.contact form input:focus,
+.contact form textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 8px rgba(232, 121, 168, .2);
+}
+
+.contact form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.contact form button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: var(--pink);
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact form button:hover {
+    background: var(--light);
+    transform: translateY(-3px);
+}
+
+
+.nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 8%;
+    background: var(--nav);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--light);
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 24px;
+    color: var(--pink);
+    text-decoration: none;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+}
+
+nav li {
+    display: flex;
+    align-items: center;
+}
+
+
+nav li + li {
+    border-left: 1px solid var(--light);
+}
+
+nav a {
+    color: var(--muted);
+    margin: 0 12px;
+    padding: 0 2px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--pink);
+    font-weight: 700;
+}
+
+
+.nav button {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--light);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 18px;
+    transition: .3s;
+}
+
+.nav button:hover {
+    transform: rotate(15deg);
+}
+
+
+.hero,
+.home {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 8%;
+}
+
+.home-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px;
+}
+
+.home-text {
+    flex: 1;
+    text-align: center;
+}
+
+.home-text h1,
+.hero h1 {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 15px;
+    color: var(--pink);
+}
+
+.home-text h3,
+.hero h2 {
+    font-size: 25px;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 12px 0;
+}
+
+.home-text p {
+    margin: 15px 0;
+}
+
+.flower-icon {
+    color: var(--pink);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.hi {
+    color: var(--pink);
+    font-weight: 600;
+}
+
+#role {
+    background: linear-gradient(90deg, var(--pink), var(--light));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    margin-top: 15px;
+    background: var(--pink);
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+    font-family: inherit;
+}
+
+.btn:hover {
+    background: var(--light);
+    transform: translateY(-3px);
+}
+
+
+.about {
+    text-align: center;
+}
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+
+.skill-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.skill-box {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid var(--light);
+    transition: .3s;
+}
+
+.skill-box:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px rgba(190, 110, 145, .15);
+}
+
+.skill-box h3 {
+    color: var(--pink);
+    margin-bottom: 10px;
+}
+
+.skill-box p {
+    color: var(--muted);
+}
+
+details {
+    margin-top: 15px;
+    border-top: 1px dashed var(--light);
+    padding-top: 12px;
+}
+
+summary {
+    color: var(--pink);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid var(--light);
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px rgba(190, 110, 145, .15);
+}
+
+.project-card h3 {
+    color: var(--pink);
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+}
+
+
+.achievements {
+    text-align: center;
+}
+
+.achievement-box {
+    background: var(--card);
+    padding: 25px;
+    margin: 20px auto;
+    max-width: 750px;
+    border-radius: 15px;
+    border-left: 5px solid var(--pink);
+    border: 1px solid var(--light);
+    border-left: 5px solid var(--pink);
+    transition: .3s;
+}
+
+.achievement-box:hover {
+    transform: translateX(5px);
+}
+
+.achievement-box h3 {
+    color: var(--pink);
+}
+
+.achievement-box p {
+    color: var(--muted);
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    margin: 15px 0;
+}
+
+.contact a:not(.btn) {
+    color: var(--pink);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+
+.flower-divider {
+    color: var(--pink);
+    margin-top: 18px;
+    letter-spacing: 5px;
+}
+
+
+#helloMessage {
+    color: var(--pink);
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: var(--card);
+    color: var(--muted);
+    border-top: 1px solid var(--light);
+}
+
+@media (max-width: 900px) {
+
+    .nav {
+        padding: 15px 4%;
+    }
+
+    nav a {
+        margin: 0 6px;
+        font-size: 14px;
+    }
+
+    .project-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .home-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 40px 15px;
+    }
+
+    .home-text h1,
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .home-text h3,
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    section {
+        padding: 70px 6%;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    .skill-container,
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+section {
+    width: 84%;
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 65px 6%;
+
+    background: var(--card);
+    border: 1px solid var(--light);
+    border-radius: 25px;
+
+    box-shadow: 0 8px 25px rgba(190, 110, 145, 0.12);
+
+    scroll-margin-top: 100px;
+}
+
+.home {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about,
+.achievements,
+.contact {
+    text-align: center;
+}
+
+.skill-box,
+.project-card,
+.achievement-box {
+    background: var(--bg);
+    border: 1px solid var(--light);
+    border-radius: 18px;
+    padding: 30px;
+}
+
+body.dark section {
+    background: var(--card);
+    border-color: var(--light);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 768px) {
+    section {
+        width: 92%;
+        margin: 25px auto;
+        padding: 40px 6%;
+    }
+}
